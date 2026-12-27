@@ -39,6 +39,19 @@ window, key+effect in one transaction, downstream key forwarding.
 
 ## Output
 
+Sample output (`double-charge preset bad`, trimmed):
+
+```text
+Double-Charge Lab — checkout (bad): BLOCK  score 0/100 (F)
+operations 20000  charges 21055  duplicates 1041 (520.5/10k)  lost 0  success 100.0%  replays 0  conflicts 0  refund exposure $67,520.00
+[CRITICAL] DC002 New key generated per attempt
+  A fresh UUID on each retry tells the server every retry is a new purchase — identical to having no key.
+  fix: Generate the key once when the user decides (checkout click), persist it with the order, reuse on all retries.
+[CRITICAL] DC004 Check-then-insert claim is racy
+  SELECT-then-INSERT lets two concurrent duplicates both see 'new' and both charge, even though single-threaded tests pass.
+  fix: Claim atomically: INSERT ... ON CONFLICT DO NOTHING with UNIQUE(tenant, key), or Redis SET NX.
+```
+
 - Duplicate charges per 10,000 operations, extra charges, refund exposure
 - Lost operations and success rate (not retrying is also a failure)
 - Score 0–100 + grade, verdict **PASS / REVIEW / BLOCK**, fix per finding
@@ -71,3 +84,17 @@ receiver. The gap between those two sentences is where double charges live.
 See [RESEARCH.md](RESEARCH.md).
 
 MIT licensed. Built by Manas Jena.
+
+## Contributing
+
+Issues and pull requests are welcome. Please include a minimal reproduction
+(input file or scenario) for bugs, and a failing test for behaviour changes.
+
+```bash
+pip install -e . pytest
+python -m pytest -q
+```
+
+Keep changes small and deterministic: no network calls in tests, no new
+runtime dependencies without discussion, and never print secret values in
+reports or test output.
