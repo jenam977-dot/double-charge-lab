@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "double-charge-lab"
+version = "0.1.0"
+description = "Will your retry charge the customer twice? Offline simulation of duplicate payments from timeouts, double-clicks and broken idempotency keys, plus a code scan for the anti-patterns. Deterministic, zero dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Manas Jena" }]
+keywords = ["idempotency", "payments", "retries", "exactly-once", "distributed-systems", "cli"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Testing",
+]
+
+[project.scripts]
+double-charge = "double_charge_lab.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/jenam977-dot/double-charge-lab"
+
+[tool.setuptools.packages.find]
+where = ["src"]

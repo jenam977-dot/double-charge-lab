@@ -1,0 +1,16 @@
+{
+  "name": "checkout (good)",
+  "operations": 20000,
+  "max_attempts": 4,
+  "timeout_after_commit_prob": 0.02,
+  "double_click_prob": 0.01,
+  "uses_idempotency_key": true,
+  "key_reused_across_retries": true,
+  "key_persisted_across_restart": true,
+  "atomic_claim": true,
+  "fingerprint_check": true,
+  "in_flight_policy": "conflict",
+  "store_same_transaction": true,
+  "key_ttl_hours": 24,
+  "retry_window_hours": 24
+}

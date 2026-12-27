@@ -1,0 +1,18 @@
+{
+  "name": "checkout (bad)",
+  "operations": 20000,
+  "max_attempts": 3,
+  "timeout_after_commit_prob": 0.03,
+  "double_click_prob": 0.02,
+  "uses_idempotency_key": true,
+  "key_reused_across_retries": false,
+  "key_persisted_across_restart": false,
+  "atomic_claim": false,
+  "fingerprint_check": false,
+  "in_flight_policy": "reexecute",
+  "store_same_transaction": false,
+  "key_ttl_hours": 1,
+  "retry_window_hours": 24,
+  "key_scoped_per_tenant": false,
+  "downstream_key_forwarded": false
+}
